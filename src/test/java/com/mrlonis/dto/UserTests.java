@@ -12,6 +12,7 @@ import com.mrlonis.dto.base.AuditableEntityTests;
 import com.mrlonis.test.BaseXmlTests;
 import java.time.Instant;
 import java.time.ZonedDateTime;
+import java.util.Collections;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -24,21 +25,22 @@ public class UserTests extends BaseXmlTests<User> {
     public String getExpectedXml() {
         return "<User><version>" + AuditableEntityTests.VERSION + "</version><createdBy>"
                 + AuditableEntityTests.CREATED_BY
-                + "</createdBy><createdDate>" + AuditableEntityTests.CREATED_DATE + "</createdDate>"
-                + "<lastModifiedBy>" + AuditableEntityTests.LAST_MODIFIED_BY
+                + "</createdBy><createdDate>" + AuditableEntityTests.CREATED_DATE
+                + "</createdDate><lastModifiedBy>" + AuditableEntityTests.LAST_MODIFIED_BY
                 + "</lastModifiedBy><lastModifiedDate>" + AuditableEntityTests.LAST_MODIFIED_DATE
-                + "</lastModifiedDate>"
-                + "<firstName>" + FIRST_NAME + "</firstName><lastName>" + LAST_NAME + "</lastName></User>";
+                + "</lastModifiedDate><firstName>" + FIRST_NAME + "</firstName><lastName>" + LAST_NAME
+                + "</lastName><addresses><address>" + new AddressTests().getExpectedBaseXml()
+                + "</address></addresses></User>";
     }
 
     @Override
     public String getExpectedJson() {
         return "{\"version\":" + AuditableEntityTests.VERSION + ",\"createdBy\":\"" + AuditableEntityTests.CREATED_BY
                 + "\",\"createdDate\":\"" + AuditableEntityTests.CREATED_DATE
-                + "\","
-                + "\"lastModifiedBy\":\"" + AuditableEntityTests.LAST_MODIFIED_BY + "\",\"lastModifiedDate\":\""
-                + AuditableEntityTests.LAST_MODIFIED_DATE + "\","
-                + "\"firstName\":\"" + FIRST_NAME + "\",\"lastName\":\"" + LAST_NAME + "\"}";
+                + "\",\"lastModifiedBy\":\"" + AuditableEntityTests.LAST_MODIFIED_BY
+                + "\",\"lastModifiedDate\":\"" + AuditableEntityTests.LAST_MODIFIED_DATE
+                + "\",\"firstName\":\"" + FIRST_NAME + "\",\"lastName\":\"" + LAST_NAME
+                + "\",\"addresses\":[" + new AddressTests().getExpectedJson() + "]}";
     }
 
     @Override
@@ -51,6 +53,7 @@ public class UserTests extends BaseXmlTests<User> {
                 .lastModifiedDate(AuditableEntityTests.LAST_MODIFIED_DATE)
                 .firstName(FIRST_NAME)
                 .lastName(LAST_NAME)
+                .addresses(Collections.singletonList(new AddressTests().createObject()))
                 .build();
     }
 
@@ -64,6 +67,9 @@ public class UserTests extends BaseXmlTests<User> {
         assertEquals(AuditableEntityTests.LAST_MODIFIED_DATE, object.getLastModifiedDate());
         assertEquals(FIRST_NAME, object.getFirstName());
         assertEquals(LAST_NAME, object.getLastName());
+        assertNotNull(object.getAddresses());
+        assertEquals(1, object.getAddresses().size());
+        new AddressTests().assertObject(object.getAddresses().get(0));
     }
 
     @Override

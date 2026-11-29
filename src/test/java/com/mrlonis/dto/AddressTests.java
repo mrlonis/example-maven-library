@@ -16,9 +16,8 @@ public class AddressTests extends BaseXmlTests<Address> {
     private static final String COUNTRY = "USA";
     private static final AddressType ADDRESS_TYPE = AddressType.PHYSICAL;
 
-    @Override
-    public String getExpectedXml() {
-        return "<Address><version>" + AuditableEntityTests.VERSION + "</version><createdBy>"
+    public String getExpectedBaseXml() {
+        return "<version>" + AuditableEntityTests.VERSION + "</version><createdBy>"
                 + AuditableEntityTests.CREATED_BY + "</createdBy><createdDate>"
                 + AuditableEntityTests.CREATED_DATE
                 + "</createdDate><lastModifiedBy>" + AuditableEntityTests.LAST_MODIFIED_BY
@@ -26,7 +25,12 @@ public class AddressTests extends BaseXmlTests<Address> {
                 + AuditableEntityTests.LAST_MODIFIED_DATE
                 + "</lastModifiedDate><street1>" + STREET1 + "</street1><street2>" + STREET2 + "</street2><city>" + CITY
                 + "</city><state>" + STATE + "</state><zipCode>" + ZIP_CODE + "</zipCode><country>" + COUNTRY
-                + "</country><addressType>" + ADDRESS_TYPE + "</addressType></Address>";
+                + "</country><addressType>" + ADDRESS_TYPE + "</addressType>";
+    }
+
+    @Override
+    public String getExpectedXml() {
+        return "<Address>" + getExpectedBaseXml() + "</Address>";
     }
 
     @Override

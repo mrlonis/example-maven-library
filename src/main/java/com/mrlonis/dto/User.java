@@ -4,7 +4,10 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.mrlonis.dto.base.AuditableEntity;
+import java.util.List;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.SuperBuilder;
@@ -24,4 +27,9 @@ public class User extends AuditableEntity {
 
     @JsonProperty("lastName")
     private String lastName;
+
+    @JacksonXmlElementWrapper(localName = "addresses")
+    @JacksonXmlProperty(localName = "address")
+    @JsonProperty("addresses")
+    private List<Address> addresses;
 }
