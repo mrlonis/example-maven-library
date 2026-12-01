@@ -7,10 +7,12 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 import com.mrlonis.test.BaseXmlTests;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
+import java.util.UUID;
 import lombok.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 
 public class AuditableEntityTests extends BaseXmlTests<AuditableEntityTests.TestAuditableEntity> {
+    private static final UUID ID = UUID.randomUUID();
     public static final long VERSION = 2;
     public static final String CREATED_BY = "creator";
     public static final ZonedDateTime CREATED_DATE = ZonedDateTime.of(2026, 1, 1, 1, 1, 1, 1, ZoneOffset.UTC);
@@ -24,7 +26,7 @@ public class AuditableEntityTests extends BaseXmlTests<AuditableEntityTests.Test
 
     @Override
     public String getExpectedXml() {
-        return "<TestAuditableEntity><version>" + VERSION + "</version><createdBy>" + CREATED_BY
+        return "<TestAuditableEntity><id>" + ID + "</id><version>" + VERSION + "</version><createdBy>" + CREATED_BY
                 + "</createdBy><createdDate>" + CREATED_DATE + "</createdDate><lastModifiedBy>" + LAST_MODIFIED_BY
                 + "</lastModifiedBy><lastModifiedDate>" + LAST_MODIFIED_DATE
                 + "</lastModifiedDate></TestAuditableEntity>";
@@ -32,7 +34,8 @@ public class AuditableEntityTests extends BaseXmlTests<AuditableEntityTests.Test
 
     @Override
     public String getExpectedJson() {
-        return "{\"version\":" + VERSION + ",\"createdBy\":\"" + CREATED_BY + "\",\"createdDate\":\"" + CREATED_DATE
+        return "{\"id\":\"" + ID + "\",\"version\":" + VERSION + ",\"createdBy\":\"" + CREATED_BY
+                + "\",\"createdDate\":\"" + CREATED_DATE
                 + "\",\"lastModifiedBy\":\"" + LAST_MODIFIED_BY + "\",\"lastModifiedDate\":\"" + LAST_MODIFIED_DATE
                 + "\"}";
     }
@@ -40,6 +43,7 @@ public class AuditableEntityTests extends BaseXmlTests<AuditableEntityTests.Test
     @Override
     public TestAuditableEntity createObject() {
         return TestAuditableEntity.builder()
+                .id(ID)
                 .version(VERSION)
                 .createdBy(CREATED_BY)
                 .createdDate(CREATED_DATE)
@@ -51,6 +55,7 @@ public class AuditableEntityTests extends BaseXmlTests<AuditableEntityTests.Test
     @Override
     public void assertObject(TestAuditableEntity object) {
         assertNotNull(object);
+        assertEquals(ID, object.getId());
         assertEquals(VERSION, object.getVersion());
         assertEquals(CREATED_BY, object.getCreatedBy());
         assertEquals(CREATED_DATE, object.getCreatedDate());

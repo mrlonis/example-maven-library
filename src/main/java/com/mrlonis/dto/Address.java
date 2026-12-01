@@ -5,8 +5,11 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.mrlonis.dto.base.AuditableEntity;
 import com.mrlonis.enums.AddressType;
+import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.SuperBuilder;
@@ -20,6 +23,7 @@ import lombok.extern.jackson.Jacksonized;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonPropertyOrder({
+    "id",
     "version",
     "createdBy",
     "createdDate",
@@ -31,7 +35,9 @@ import lombok.extern.jackson.Jacksonized;
     "state",
     "zipCode",
     "country",
-    "addressType"
+    "addressType",
+    "primary",
+    "verified"
 })
 public class Address extends AuditableEntity {
     @JsonProperty("street1")
@@ -54,4 +60,13 @@ public class Address extends AuditableEntity {
 
     @JsonProperty("addressType")
     private AddressType addressType;
+
+    @JsonProperty("primary")
+    @JsonSetter(nulls = Nulls.SKIP)
+    private boolean primary;
+
+    @JsonProperty("verified")
+    @JsonSetter(nulls = Nulls.SKIP)
+    @Builder.Default
+    private boolean verified = false;
 }

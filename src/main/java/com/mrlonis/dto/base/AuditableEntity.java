@@ -12,6 +12,7 @@ import com.mrlonis.jackson.ZonedDateTimeDeserializer;
 import com.mrlonis.jackson.ZonedDateTimeSerializer;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.util.UUID;
 import lombok.Builder;
 import lombok.Data;
 import lombok.SuperBuilder;
@@ -20,8 +21,11 @@ import lombok.SuperBuilder;
 @SuperBuilder
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
-@JsonPropertyOrder({"version", "createdBy", "createdDate", "lastModifiedBy", "lastModifiedDate"})
+@JsonPropertyOrder({"id", "version", "createdBy", "createdDate", "lastModifiedBy", "lastModifiedDate"})
 public abstract class AuditableEntity {
+    @JsonProperty("id")
+    private UUID id;
+
     @JsonProperty("version")
     @JsonSetter(nulls = Nulls.AS_EMPTY)
     @Builder.Default
