@@ -30,7 +30,9 @@ public class UserTests extends BaseXmlTests<User> {
                 + "</lastModifiedBy><lastModifiedDate>" + AuditableEntityTests.LAST_MODIFIED_DATE
                 + "</lastModifiedDate><firstName>" + FIRST_NAME + "</firstName><lastName>" + LAST_NAME
                 + "</lastName><addresses><address>" + new AddressTests().getExpectedBaseXml()
-                + "</address></addresses></User>";
+                + "</address></addresses><electronicAddresses><electronicAddress>"
+                + new ElectronicAddressTests().getExpectedBaseXml()
+                + "</electronicAddress></electronicAddresses></User>";
     }
 
     @Override
@@ -40,7 +42,8 @@ public class UserTests extends BaseXmlTests<User> {
                 + "\",\"lastModifiedBy\":\"" + AuditableEntityTests.LAST_MODIFIED_BY
                 + "\",\"lastModifiedDate\":\"" + AuditableEntityTests.LAST_MODIFIED_DATE
                 + "\",\"firstName\":\"" + FIRST_NAME + "\",\"lastName\":\"" + LAST_NAME
-                + "\",\"addresses\":[" + new AddressTests().getExpectedJson() + "]}";
+                + "\",\"addresses\":[" + new AddressTests().getExpectedJson()
+                + "],\"electronicAddresses\":[" + new ElectronicAddressTests().getExpectedJson() + "]}";
     }
 
     @Override
@@ -54,6 +57,7 @@ public class UserTests extends BaseXmlTests<User> {
                 .firstName(FIRST_NAME)
                 .lastName(LAST_NAME)
                 .addresses(Collections.singletonList(new AddressTests().createObject()))
+                .electronicAddresses(Collections.singletonList(new ElectronicAddressTests().createObject()))
                 .build();
     }
 
@@ -70,6 +74,10 @@ public class UserTests extends BaseXmlTests<User> {
         assertNotNull(object.getAddresses());
         assertEquals(1, object.getAddresses().size());
         new AddressTests().assertObject(object.getAddresses().get(0));
+        assertNotNull(object.getElectronicAddresses());
+        assertEquals(1, object.getElectronicAddresses().size());
+        new ElectronicAddressTests()
+                .assertObject(object.getElectronicAddresses().get(0));
     }
 
     @Override

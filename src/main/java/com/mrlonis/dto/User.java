@@ -42,4 +42,9 @@ public class User extends AuditableEntity {
     @JacksonXmlProperty(localName = "address")
     @JsonProperty("addresses")
     private List<Address> addresses;
+
+    @JacksonXmlElementWrapper(localName = "electronicAddresses")
+    @JacksonXmlProperty(localName = "electronicAddress")
+    @JsonProperty("electronicAddresses")
+    private List<ElectronicAddress> electronicAddresses;
 }
