@@ -29,7 +29,9 @@ import lombok.extern.jackson.Jacksonized;
     "lastModifiedDate",
     "firstName",
     "lastName",
-    "addresses"
+    "addresses",
+    "electronicAddresses",
+    "phoneNumbers"
 })
 public class User extends AuditableEntity {
     @JsonProperty("firstName")
@@ -47,4 +49,9 @@ public class User extends AuditableEntity {
     @JacksonXmlProperty(localName = "electronicAddress")
     @JsonProperty("electronicAddresses")
     private List<ElectronicAddress> electronicAddresses;
+
+    @JacksonXmlElementWrapper(localName = "phoneNumbers")
+    @JacksonXmlProperty(localName = "phoneNumber")
+    @JsonProperty("phoneNumbers")
+    private List<PhoneNumber> phoneNumbers;
 }

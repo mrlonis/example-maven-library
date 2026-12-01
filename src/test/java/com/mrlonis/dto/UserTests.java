@@ -32,7 +32,8 @@ public class UserTests extends BaseXmlTests<User> {
                 + "</lastName><addresses><address>" + new AddressTests().getExpectedBaseXml()
                 + "</address></addresses><electronicAddresses><electronicAddress>"
                 + new ElectronicAddressTests().getExpectedBaseXml()
-                + "</electronicAddress></electronicAddresses></User>";
+                + "</electronicAddress></electronicAddresses><phoneNumbers><phoneNumber>"
+                + new PhoneNumberTests().getExpectedBaseXml() + "</phoneNumber></phoneNumbers></User>";
     }
 
     @Override
@@ -43,7 +44,8 @@ public class UserTests extends BaseXmlTests<User> {
                 + "\",\"lastModifiedDate\":\"" + AuditableEntityTests.LAST_MODIFIED_DATE
                 + "\",\"firstName\":\"" + FIRST_NAME + "\",\"lastName\":\"" + LAST_NAME
                 + "\",\"addresses\":[" + new AddressTests().getExpectedJson()
-                + "],\"electronicAddresses\":[" + new ElectronicAddressTests().getExpectedJson() + "]}";
+                + "],\"electronicAddresses\":[" + new ElectronicAddressTests().getExpectedJson()
+                + "],\"phoneNumbers\":[" + new PhoneNumberTests().getExpectedJson() + "]}";
     }
 
     @Override
@@ -58,6 +60,7 @@ public class UserTests extends BaseXmlTests<User> {
                 .lastName(LAST_NAME)
                 .addresses(Collections.singletonList(new AddressTests().createObject()))
                 .electronicAddresses(Collections.singletonList(new ElectronicAddressTests().createObject()))
+                .phoneNumbers(Collections.singletonList(new PhoneNumberTests().createObject()))
                 .build();
     }
 
@@ -78,6 +81,9 @@ public class UserTests extends BaseXmlTests<User> {
         assertEquals(1, object.getElectronicAddresses().size());
         new ElectronicAddressTests()
                 .assertObject(object.getElectronicAddresses().get(0));
+        assertNotNull(object.getPhoneNumbers());
+        assertEquals(1, object.getPhoneNumbers().size());
+        new PhoneNumberTests().assertObject(object.getPhoneNumbers().get(0));
     }
 
     @Override
