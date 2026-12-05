@@ -31,5 +31,33 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+  - package-ecosystem: "github-actions"
+    target-branch: "8.x.x"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "maven"
+    target-branch: "8.x.x"
+    directories:
+      - "/"
+    schedule:
+      interval: "monthly"
+    allow:
+      - dependency-type: "all"
+    open-pull-requests-limit: 5
+    groups:
+      safe-version-updates:
+        applies-to: version-updates
+        update-types:
+          - "patch"
+          - "minor"
+      safe-security-updates:
+        applies-to: security-updates
+        update-types:
+          - "patch"
+          - "minor"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "com.github.ekryd.sortpom:sortpom-maven-plugin"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]

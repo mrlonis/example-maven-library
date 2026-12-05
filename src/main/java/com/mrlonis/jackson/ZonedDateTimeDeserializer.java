@@ -1,11 +1,5 @@
 package com.mrlonis.jackson;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.JsonToken;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.datatype.jsr310.deser.InstantDeserializer;
-import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -17,8 +11,13 @@ import java.time.format.ResolverStyle;
 import java.time.temporal.TemporalAccessor;
 import java.time.temporal.TemporalQueries;
 import java.util.regex.Pattern;
+import tools.jackson.core.JsonParser;
+import tools.jackson.core.JsonToken;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.ext.javatime.deser.InstantDeserializer;
 
-public final class ZonedDateTimeDeserializer extends JsonDeserializer<ZonedDateTime> {
+public final class ZonedDateTimeDeserializer extends ValueDeserializer<ZonedDateTime> {
     private static final Pattern COMPACT_OFFSET = Pattern.compile("([+-][0-9]{2})([0-9]{2})(?=\\[|$)");
     private static final DateTimeFormatter[] TEXT_FORMATS = {
         DateTimeFormatter.ISO_DATE_TIME,
@@ -27,9 +26,9 @@ public final class ZonedDateTimeDeserializer extends JsonDeserializer<ZonedDateT
     };
 
     @Override
-    public ZonedDateTime deserialize(JsonParser parser, DeserializationContext context) throws IOException {
+    public ZonedDateTime deserialize(JsonParser parser, DeserializationContext context) {
         if (parser.hasToken(JsonToken.VALUE_STRING)) {
-            String text = parser.getText().trim();
+            String text = parser.getString().trim();
             String isoText = COMPACT_OFFSET.matcher(text.replace(' ', 'T')).replaceFirst("$1:$2");
             for (DateTimeFormatter format : TEXT_FORMATS) {
                 try {

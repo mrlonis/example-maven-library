@@ -3,32 +3,29 @@ package com.mrlonis.test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.MapperFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.PropertyNamingStrategies;
-import com.fasterxml.jackson.databind.cfg.MapperBuilder;
-import com.fasterxml.jackson.databind.json.JsonMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import java.util.TimeZone;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.MapperFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.PropertyNamingStrategies;
+import tools.jackson.databind.cfg.MapperBuilder;
+import tools.jackson.databind.json.JsonMapper;
 
 public abstract class BaseJsonTests<T> {
     public static final TimeZone TEST_TIME_ZONE = TimeZone.getTimeZone("America/New_York");
     public static final ObjectMapper OBJECT_MAPPER =
-            new ObjectMapper().registerModule(new JavaTimeModule()).setTimeZone(TEST_TIME_ZONE);
+            JsonMapper.builder().defaultTimeZone(TEST_TIME_ZONE).build();
     public static final ObjectMapper CUSTOM_OBJECT_MAPPER = buildCustomMapper(JsonMapper.builder());
 
     // The POJO annotations must preserve the wire format even with these mapper defaults.
     static <M extends ObjectMapper> M buildCustomMapper(MapperBuilder<M, ?> builder) {
-        return builder.addModule(new JavaTimeModule())
-                .defaultTimeZone(TEST_TIME_ZONE)
+        return builder.defaultTimeZone(TEST_TIME_ZONE)
                 .propertyNamingStrategy(PropertyNamingStrategies.UPPER_SNAKE_CASE)
-                .defaultPropertyInclusion(
+                .changeDefaultPropertyInclusion(inclusion ->
                         JsonInclude.Value.construct(JsonInclude.Include.ALWAYS, JsonInclude.Include.ALWAYS))
-                .defaultSetterInfo(JsonSetter.Value.forValueNulls(Nulls.SKIP))
+                .changeDefaultNullHandling(setter -> setter.withValueNulls(Nulls.SKIP))
                 .enable(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY)
                 .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
                 .enable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES)

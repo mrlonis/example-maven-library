@@ -2,13 +2,12 @@ package com.mrlonis.test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.fasterxml.jackson.dataformat.xml.XmlMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.junit.jupiter.api.Test;
+import tools.jackson.dataformat.xml.XmlMapper;
 
 public abstract class BaseXmlTests<T> extends BaseJsonTests<T> {
     public static final XmlMapper XML_MAPPER =
-            (XmlMapper) new XmlMapper().registerModule(new JavaTimeModule()).setTimeZone(TEST_TIME_ZONE);
+            XmlMapper.builder().defaultTimeZone(TEST_TIME_ZONE).build();
     public static final XmlMapper CUSTOM_XML_MAPPER = buildCustomMapper(XmlMapper.builder());
 
     public abstract String getExpectedXml();

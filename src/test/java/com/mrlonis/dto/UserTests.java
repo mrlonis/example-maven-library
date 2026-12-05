@@ -7,9 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import com.mrlonis.dto.base.AuditableEntityTests;
 import com.mrlonis.test.BaseXmlTests;
 import java.time.Instant;
@@ -22,6 +19,9 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.cfg.DateTimeFeature;
+import tools.jackson.databind.exc.InvalidFormatException;
 
 public class UserTests extends BaseXmlTests<User> {
     private static final UUID ID = UUID.randomUUID();
@@ -220,7 +220,7 @@ public class UserTests extends BaseXmlTests<User> {
 
         User millis = OBJECT_MAPPER
                 .readerFor(User.class)
-                .without(DeserializationFeature.READ_DATE_TIMESTAMPS_AS_NANOSECONDS)
+                .without(DateTimeFeature.READ_DATE_TIMESTAMPS_AS_NANOSECONDS)
                 .readValue("{\"createdDate\":1234}");
         assertEquals(Instant.ofEpochMilli(1234), millis.getCreatedDate().toInstant());
     }

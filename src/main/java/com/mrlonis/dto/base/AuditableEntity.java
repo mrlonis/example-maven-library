@@ -6,8 +6,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.mrlonis.jackson.ZonedDateTimeDeserializer;
 import com.mrlonis.jackson.ZonedDateTimeSerializer;
 import java.time.ZoneId;
@@ -16,6 +14,8 @@ import java.util.UUID;
 import lombok.Builder;
 import lombok.Data;
 import lombok.SuperBuilder;
+import tools.jackson.databind.annotation.JsonDeserialize;
+import tools.jackson.databind.annotation.JsonSerialize;
 
 @Data
 @SuperBuilder

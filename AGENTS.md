@@ -2,26 +2,24 @@
 
 ## Java compatibility
 
-Write all production and test code using Java 8 syntax and Java 8 APIs. Use Java 8-compatible dependencies for the library and its tests. Build and test with JDK 8, as CI does using `.java-version`.
-
-Run Spotless with JDK 17 or newer. The `spotless` Maven profile sets the minimum JDK for the formatter. Keep the project's `java.version` and compiler target at `1.8`.
+Jackson 3 requires Java 17. Keep production code, test code, and dependencies compatible with Java 17. Build and test with JDK 17, as CI does using `.java-version`.
 
 ## Format and verify
 
-Run these commands from the repository root. Point `JAVA_HOME` at the JDK for each step. Use `./mvnw -version` to see which Java runtime Maven picked up.
+Run these commands from the repository root with `JAVA_HOME` pointing to JDK 17. Use `./mvnw -version` to see which Java runtime Maven picked up.
 
-1. With JDK 17 or newer, format all changes using the repository's Spotless configuration. Have Node.js and npm on `PATH` for its Prettier steps.
+1. Format all changes using the repository's Spotless configuration. Have Node.js and npm on `PATH` for its Prettier steps.
 
    ```sh
-   ./mvnw enforcer:enforce spotless:apply -P spotless
+   ./mvnw enforcer:enforce spotless:apply
    ```
-2. Switch back to JDK 8 and run the full build and test suite.
+2. Run the full build and test suite.
 
    ```sh
    ./mvnw clean verify
    ```
 
-To check formatting without editing files, run `./mvnw enforcer:enforce spotless:check -P spotless` on JDK 17 or newer. In IntelliJ, select that JDK for the `mvn spotless:apply` run configuration and JDK 8 for `mvn clean verify`.
+To check formatting without editing files, run `./mvnw enforcer:enforce spotless:check`. In IntelliJ, use JDK 17 for both Maven run configurations.
 
 ## JSON and XML tests
 

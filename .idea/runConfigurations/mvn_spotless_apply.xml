@@ -13,8 +13,6 @@
             <list>
               <option value="enforcer:enforce" />
               <option value="spotless:apply" />
-              <option value="-P" />
-              <option value="spotless" />
             </list>
           </option>
           <option name="multimoduleDir" />

@@ -1,7 +1,7 @@
 package com.mrlonis.jackson;
 
-import com.fasterxml.jackson.databind.util.StdConverter;
 import java.util.Locale;
+import tools.jackson.databind.util.StdConverter;
 
 public final class LocaleConverters {
     private LocaleConverters() {}
