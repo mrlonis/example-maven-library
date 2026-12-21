@@ -59,5 +59,7 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # sortpom 3.1.0 and later need Java 11, and the 8.x.x branch
+      # builds on Java 8, so it stays on 3.0.1.
       - dependency-name: "com.github.ekryd.sortpom:sortpom-maven-plugin"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
